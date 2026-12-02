@@ -11,7 +11,7 @@
  */
 import { DataFactory } from "n3";
 import { createSqliteWorldsSdk } from "@/sqlite/mod.ts";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 
 const { namedNode, literal, quad } = DataFactory;
 

@@ -1,7 +1,7 @@
 /**
- * @worlds/sqlite/sql-core is the driver-free SQL plan layer shared across the
+ * @wazootech/worlds-sqlite/sql-core is the driver-free SQL plan layer shared across the
  * SQLite-family durable backends (node:sqlite today, LibSQL/Turso via
- * `@worlds/libsql`, D1 later). Everything here emits inert `{sql, args}`
+ * `@wazootech/worlds-libsql`, D1 later). Everything here emits inert `{sql, args}`
  * plans or pure text helpers — no database driver, no connection, no I/O.
  * The purity guardrail is enforced by `bun run sql-core:purity`.
  *

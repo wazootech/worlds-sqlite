@@ -1,15 +1,15 @@
-# @worlds/sqlite
+# @wazootech/worlds-sqlite
 
 Local synchronous-SQLite durable backend for the Worlds client
-([`@worlds/sdk`](https://jsr.io/@worlds/sdk)) — single-process, local-file
+([`@wazootech/worlds-sdk`](https://www.npmjs.com/package/@wazootech/worlds-sdk)) — single-process, local-file
 storage over `node:sqlite` (Node/Deno) or `bun:sqlite` (Bun), with optional
 `sqlite-vec` extension for vector search.
 
-Part of the Worlds durable-backend family alongside `@worlds/libsql` (Turso),
-`@worlds/postgres`, and `@worlds/cloudflare`. The provider-strategy vocabulary
+Part of the Worlds durable-backend family alongside `@wazootech/worlds-libsql` (Turso),
+`@wazootech/worlds-postgres`, and `@wazootech/worlds-cloudflare`. The provider-strategy vocabulary
 is backend-internal (per the de-escalated seam decision,
 [worlds-sdk-ts#170](https://github.com/wazootech/worlds-sdk-ts/issues/170));
-cross-backend interchangeability lives at the `@worlds/sdk` `WorldsSdk` seam.
+cross-backend interchangeability lives at the `@wazootech/worlds-sdk` `WorldsSdk` seam.
 
 ## Status
 
@@ -17,11 +17,11 @@ Two layers (plan:
 [worlds-sqlite#1](https://github.com/wazootech/worlds-sqlite/issues/1)):
 
 - **Layer 1 — RDF/JS quad primitive (`SqliteStore`): landed.** The store moved
-  here from `@wazoo/sparql-engine/sqlite` (packaged with the worlds impl per the
-  ecosystem pattern — `LibsqlRdfjsStore` lives in `@worlds/libsql`,
-  `PostgresRdfjsStore` in `@worlds/postgres`), re-based on `n3`'s DataFactory
-  (the `@worlds/sdk` choice) with term identity parity-tested against the
-  engine. Published as `@worlds/sqlite` (root + `./rdfjs-store` subpath).
+  here from `@wazootech/sparql-engine/sqlite` (packaged with the worlds impl per the
+  ecosystem pattern — `LibsqlRdfjsStore` lives in `@wazootech/worlds-libsql`,
+  `PostgresRdfjsStore` in `@wazootech/worlds-postgres`), re-based on `n3`'s DataFactory
+  (the `@wazootech/worlds-sdk` choice) with term identity parity-tested against the
+  engine. Published as `@wazootech/worlds-sqlite` (root + `./rdfjs-store` subpath).
 - **Layer 2 — Worlds impl (`createSqliteWorldsSdk`): landed.** The full L2 SDK
   surface shipped as part of the durable-backend parity campaign
   ([worlds-sqlite#7](https://github.com/wazootech/worlds-sqlite/issues/7),
@@ -31,7 +31,7 @@ Two layers (plan:
   `createSqliteWorldsSdk` factory mirroring `createLibsqlSdk`.
 
 The `SqliteStore` quad primitive moved here from
-[`@wazoo/sparql-engine`](https://jsr.io/@wazoo/sparql-engine) (the `./sqlite`
+[`@wazootech/sparql-engine`](https://www.npmjs.com/package/@wazootech/sparql-engine) (the `./sqlite`
 subpath it shipped in v0.3.x, graduated via
 [sparql-engine#56](https://github.com/wazootech/sparql-engine/issues/56)). It
 satisfies the engine's `createTransaction` hook with no cross-package import;
@@ -39,45 +39,20 @@ the worlds search layer composes on top (Layer 2).
 
 ## Install
 
-### Package managers
-
 ```sh
-# Deno (first-class JSR support)
-deno add jsr:@worlds/sqlite
-
-# Bun / npm / pnpm / Yarn (via JSR npm compatibility layer)
-npx jsr add @worlds/sqlite
+npm install @wazootech/worlds-sqlite       # Node.js 22.13 or newer
+bun add @wazootech/worlds-sqlite           # Bun
+deno add npm:@wazootech/worlds-sqlite      # Deno
 ```
 
-### CDN (browser / no build step)
+Deno waits a day before it installs a new release. To get one sooner, add
+`--minimum-dependency-age=0` to the command.
 
-[esm.sh](https://esm.sh) serves JSR packages as ES modules — no install, no
-bundler needed.
-
-```js
-import { SqliteStore } from "https://esm.sh/jsr/@worlds/sqlite@0.4.0";
-```
-
-With an import map:
-
-```html
-<script type="importmap">
-  {
-    "imports": {
-      "@worlds/sqlite": "https://esm.sh/jsr/@worlds/sqlite@0.4.0"
-    }
-  }
-</script>
-<script type="module">
-  import { SqliteStore } from "@worlds/sqlite";
-</script>
-```
-
-Pin to an exact build for deterministic caching:
-
-```js
-import { SqliteStore } from "https://esm.sh/jsr/@worlds/sqlite@0.4.0?pin=v1724100000";
-```
+Versions up to 0.8.3 were published on JSR as `@worlds/sqlite`. Only the name, the
+registry and the license changed: every import path and export is the same, and so
+is the database file. Move every Wazoo package in an app at once, because an app
+that mixes old and new names loads two copies of the SPARQL engine, and two copies
+can merge unrelated blank nodes in stored data.
 
 ## Surface
 
@@ -108,11 +83,13 @@ The SDK accepts a `bun:sqlite` `Database` directly:
 
 ```ts
 import { Database } from "bun:sqlite";
-import { createSqliteWorldsSdk } from "@worlds/sqlite";
+import { createSqliteWorldsSdk } from "@wazootech/worlds-sqlite";
 
-const sdk = await createSqliteWorldsSdk({ db: new Database("data.sqlite") });
-// or path-only via an injected bun factory:
-// createHandle: (path) => new Database(path)
+const sdk = await createSqliteWorldsSdk({
+  path: "data.sqlite",
+  createHandle: (path) => new Database(path),
+});
+// or pass a handle you already opened, as `db`.
 ```
 
 The sqlite layer is typed against a minimal structural handle seam
@@ -135,41 +112,48 @@ the main CI job, the `bun:sqlite` leg in a pinned Bun CI job (see
 This repo is the **source of truth for SQLite-family SQL logic**: it is the
 easiest backend to test locally (synchronous `node:sqlite`), so the shared
 query/table logic lives here and downstream SQLite-family backends
-(`@worlds/libsql` today; D1 later) consume it via the `./sql-core` subpath. The
+(`@wazootech/worlds-libsql` today; D1 later) consume it via the `./sql-core` subpath. The
 quad storage layout (term-key hexastore here vs column-per-position rows in
 libsql) and each vector-search dialect (vec0 vs native libsql vectors)
 intentionally stay backend-local.
 
 ## SQL core
 
-`@worlds/sqlite/sql-core` exports pure, driver-free building blocks: every
+`@wazootech/worlds-sqlite/sql-core` exports pure, driver-free building blocks: every
 symbol emits inert `{sql, args}` plans or plain strings — no database handle, no
 I/O. Backends execute the plans through their own connection drivers, which is
 why synchronous `node:sqlite` and asynchronous LibSQL can share the same
 emitters. The guardrail is enforced in CI by `bun run sql-core:purity`
 (allowlist-based import check); keep new sql-core modules on that allowlist
-(`@worlds/sdk`, `@wazoo/sparql-engine`, `@rdfjs/types`, intra-package imports,
+(`@wazootech/worlds-sdk`, `@wazootech/sparql-engine`, `@rdfjs/types`, intra-package imports,
 and `@std/assert` and `node:test` in tests only).
 
-## Setup
+## Development
 
-```sh
-npx jsr add @worlds/sqlite
-```
+`bun install` sets up, `bun run ci` runs every check on the source, and
+`bun run build && bun run check:package` builds the npm package, installs it in an
+empty project, and uses it on Node.js, Bun and Deno, which must all be on your
+PATH. CI runs that on Linux and Windows.
 
 ## Releases
 
 Every push to `main` runs the [Publish workflow](.github/workflows/publish.yml),
-which publishes only when `jsr.json`'s `version` is not yet on JSR:
+which publishes only when `package.json`'s `version` is not yet on npm:
 
 - **Release PR** (bumps `version`): merging it publishes the new version of
-  `@worlds/sqlite`.
+  `@wazootech/worlds-sqlite`.
 - **Routine PR** (no bump): the Publish job skips green with a notice. That is
   expected, not a failure.
 
-To release, bump `version` in `jsr.json` (minor for additive public API, patch
-for fixes) in the PR that should ship.
+To release, bump `version` in `package.json` (a patch, unless the change breaks
+callers) in the PR that should ship. A version with a suffix, such as
+`0.9.0-rc.0`, goes to the `next` tag instead of `latest`.
+
+npm accepts the publish because this repository's `publish.yml` is the package's
+trusted publisher, so there is no npm token to store or rotate. After publishing,
+a second job installs the new version from npm and checks it. If only that job
+fails, re-run it on its own.
 
 ## License
 
-TBD — match sibling Worlds packages.
+[MIT](LICENSE). Versions up to 0.8.3, on JSR, are WTFPL.

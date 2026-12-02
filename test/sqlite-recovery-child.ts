@@ -8,7 +8,7 @@ import process from "node:process";
 import { DatabaseSync } from "node:sqlite";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
 import { DataFactory } from "n3";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 
 const { namedNode, literal, quad } = DataFactory;
 

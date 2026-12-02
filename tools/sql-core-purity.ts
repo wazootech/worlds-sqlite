@@ -15,8 +15,8 @@ import process from "node:process";
 
 const ALLOWED_SPECIFIER_PATTERNS = [
   /^\.\/|^@\//,
-  /^@worlds\/sdk/,
-  /^@wazoo\/sparql-engine/,
+  /^@wazootech\/worlds-sdk/,
+  /^@wazootech\/sparql-engine/,
   /^@rdfjs\/types$/,
 ];
 

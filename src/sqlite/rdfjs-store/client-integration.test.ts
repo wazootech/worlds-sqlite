@@ -1,7 +1,7 @@
 /**
  * SqliteStore-backed worlds client — re-homed here from worlds-sdk-ts#160.
  *
- * Proves the full @worlds/sdk Client facade works end to end over the durable
+ * Proves the full @wazootech/worlds-sdk Client facade works end to end over the durable
  * SqliteStore: the same Client, wired with RdfjsQuadStore + RdfjsSearchIndex
  * + WazooSparqlEngine over one shared RDF/JS store, returns identical results
  * on identical data regardless of the underlying store (differential parity
@@ -10,11 +10,14 @@
 import { test } from "node:test";
 import { assertEquals } from "@std/assert";
 import { DataFactory as N3 } from "n3";
-import { WorldsSdk } from "@worlds/sdk";
-import { RdfjsQuadStore, RdfjsSearchIndex } from "@worlds/sdk/rdfjs";
-import { MemoryStore, WazooSparqlEngine } from "@wazoo/sparql-engine";
-import type { SparqlBinding, SparqlResponse } from "@worlds/sdk/sparql-engine";
-import type { RdfjsStoreLike } from "@worlds/sdk/quad-store";
+import { WorldsSdk } from "@wazootech/worlds-sdk";
+import { RdfjsQuadStore, RdfjsSearchIndex } from "@wazootech/worlds-sdk/rdfjs";
+import { MemoryStore, WazooSparqlEngine } from "@wazootech/sparql-engine";
+import type {
+  SparqlBinding,
+  SparqlResponse,
+} from "@wazootech/worlds-sdk/sparql-engine";
+import type { RdfjsStoreLike } from "@wazootech/worlds-sdk/quad-store";
 
 /** EngineStore is the store shape WazooSparqlEngine 0.5 accepts (read plus addQuad/removeQuad). */
 type EngineStore = ConstructorParameters<typeof WazooSparqlEngine>[0]["store"];

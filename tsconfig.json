@@ -13,7 +13,15 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "benchmarks", "examples", "tools", "test", "scripts"],
+  "include": [
+    "src",
+    "benchmarks",
+    "examples",
+    "tools",
+    "test",
+    "scripts",
+    "tsdown.config.ts"
+  ],
   "exclude": [
     "node_modules",
     "src/sqlite/runtime-portability/bun-handle.portability.test.ts"

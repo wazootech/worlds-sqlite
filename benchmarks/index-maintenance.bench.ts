@@ -1,7 +1,7 @@
 import { bench, runBenches } from "./shared/bench.ts";
 import { DatabaseSync } from "node:sqlite";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import { createSqliteWorldsSdk } from "@/sqlite/create-sqlite-sdk.ts";
 import { SqliteConnectionDriver } from "@/sqlite/sqlite-connection-driver.ts";
 import { initializeSqliteSchema } from "@/sqlite/initialize-sqlite-schema.ts";

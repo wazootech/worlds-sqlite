@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { assertEquals, assertExists } from "@std/assert";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import { SqliteSearchIndex } from "./sqlite-search-index.ts";
 import { insertChunkRowForTest } from "./search-index-test-helpers.ts";
 import {

@@ -4,7 +4,7 @@
  * landed in worlds-sdk-ts#178).
  *
  * Runs the shared fixture corpus with the zero-dependency reference —
- * @worlds/sdk/memory's createMemoryWorldsSdk — against SqliteStore, the durable
+ * @wazootech/worlds-sdk/memory's createMemoryWorldsSdk — against SqliteStore, the durable
  * store this backend ships (the same topology client-integration.test.ts
  * proves end to end). No libsql anywhere in the run. The libsql-reference
  * comparison lands when the shared harness grows its reference fixtures.
@@ -14,11 +14,11 @@
  */
 import { test } from "node:test";
 import { assertEquals } from "@std/assert";
-import { WorldsSdk } from "@worlds/sdk";
-import { RdfjsQuadStore, RdfjsSearchIndex } from "@worlds/sdk/rdfjs";
-import { createMemoryWorldsSdk } from "@worlds/sdk/memory";
-import { parityCorpus, runParitySuite } from "@worlds/sdk/testing";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import { WorldsSdk } from "@wazootech/worlds-sdk";
+import { RdfjsQuadStore, RdfjsSearchIndex } from "@wazootech/worlds-sdk/rdfjs";
+import { createMemoryWorldsSdk } from "@wazootech/worlds-sdk/memory";
+import { parityCorpus, runParitySuite } from "@wazootech/worlds-sdk/testing";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
 
 function createSqliteWorldsSdk(): WorldsSdk {

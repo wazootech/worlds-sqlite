@@ -1,10 +1,10 @@
 import type * as rdfjs from "@rdfjs/types";
-import type { QuadFilter } from "@worlds/sdk/quad-store";
-import type { SearchIndexOnImport } from "@worlds/sdk/search-index";
+import type { QuadFilter } from "@wazootech/worlds-sdk/quad-store";
+import type { SearchIndexOnImport } from "@wazootech/worlds-sdk/search-index";
 import type {
   ChunkAndEmbedOptions,
   EmbeddedChunk,
-} from "@worlds/sdk/search-index/quad-chunker";
+} from "@wazootech/worlds-sdk/search-index/quad-chunker";
 
 /** SqlQuadPage is one page of stored quads, in a stable order, for a full rebuild. */
 export interface SqlQuadPage {

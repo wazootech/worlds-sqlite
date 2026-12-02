@@ -3,9 +3,12 @@ import { DatabaseSync } from "node:sqlite";
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { DataFactory } from "n3";
 import type * as rdfjs from "@rdfjs/types";
-import type { Patch, TransactionContext } from "@worlds/sdk/quad-store";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import type {
+  Patch,
+  TransactionContext,
+} from "@wazootech/worlds-sdk/quad-store";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import { commitSqlPatch, type SqlCommitSummary } from "@/sql-core/mod.ts";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
 import type { SqliteConnectionDriver } from "@/sqlite/sqlite-connection-driver.ts";

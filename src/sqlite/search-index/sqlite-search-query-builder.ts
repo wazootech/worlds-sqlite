@@ -1,4 +1,4 @@
-import type { SearchRequest } from "@worlds/sdk";
+import type { SearchRequest } from "@wazootech/worlds-sdk";
 import {
   buildIncludeExcludeFilterClauses,
   buildKeywordFtsStatement,

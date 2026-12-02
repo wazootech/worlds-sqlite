@@ -47,7 +47,7 @@ export interface SqliteConnectionDriverOptions {
  *
  * The wrapped handles are synchronous, so every method resolves immediately
  * after the statement runs; the async shape exists to keep the L2 pipeline
- * portable with the libsql reference and the @worlds/sdk seam.
+ * portable with the libsql reference and the @wazootech/worlds-sdk seam.
  */
 export class SqliteConnectionDriver {
   private readonly vectorSupported: boolean;

@@ -5,7 +5,7 @@ import type {
   SearchRequest,
   SearchResponse,
   SearchResult,
-} from "@worlds/sdk/search-index";
+} from "@wazootech/worlds-sdk/search-index";
 import { buildSearchResultId } from "@/sql-core/mod.ts";
 import type { SqliteConnectionDriver } from "@/sqlite/sqlite-connection-driver.ts";
 import type { SqliteSearchQueryBuilder } from "./sqlite-search-query-builder.ts";

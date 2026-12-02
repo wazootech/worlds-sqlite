@@ -1,10 +1,14 @@
 [install]
-# One-day supply-chain delay (the policy deno.json's minimumDependencyAge
-# enforced). First-party JSR packages are excluded so a just-published release
-# resolves.
+# One-day supply-chain delay. Our own packages are excluded, so a release that was
+# just published resolves.
 minimumReleaseAge = 86400
-minimumReleaseAgeExcludes = ["@jsr/wazoo__sparql-engine", "@jsr/worlds__sdk"]
+minimumReleaseAgeExcludes = [
+  "@wazootech/sparql-engine",
+  "@wazootech/worlds-client",
+  "@wazootech/worlds-sdk",
+]
 
 [install.scopes]
-# JSR packages resolve through JSR's npm compatibility layer.
+# Only for the tests' `@std` packages, which come from JSR. The npm package doesn't
+# need this.
 "@jsr" = "https://npm.jsr.io"

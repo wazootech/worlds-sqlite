@@ -4,25 +4,25 @@ title: Durable Transactions (SQLite Backend)
 
 # Durable transaction backend for SPARQL updates
 
-Status: **released** — `SqliteStore` ships from `@worlds/sqlite`, with a
+Status: **released** — `SqliteStore` ships from `@wazootech/worlds-sqlite`, with a
 crash-recovery suite and unit tests behind it. The store moved out of
-`@wazoo/sparql-engine/sqlite` on 2026-08-17 to live packaged with the worlds
-impl (matching `LibsqlRdfjsStore` in `@worlds/libsql` and `PostgresRdfjsStore`
-in `@worlds/postgres`); the engine's `createTransaction` hook consumes it
+`@wazootech/sparql-engine/sqlite` on 2026-08-17 to live packaged with the worlds
+impl (matching `LibsqlRdfjsStore` in `@wazootech/worlds-libsql` and `PostgresRdfjsStore`
+in `@wazootech/worlds-postgres`); the engine's `createTransaction` hook consumes it
 unchanged.
 
 ## Goal
 
 Run SPARQL UPDATE requests as atomic, restart-safe transactions against a
 durable store, while keeping the engine runtime **dependency-free** (no npm
-packages in `@wazoo/sparql-engine`'s export graph — the durable store lives in
+packages in `@wazootech/sparql-engine`'s export graph — the durable store lives in
 its own package so opting into it pulls nothing extra into engine consumers).
 
 ## Why the engine already supports this
 
-[`WazooSparqlEngine`](https://jsr.io/@wazoo/sparql-engine/doc/~/WazooSparqlEngine)
+[`WazooSparqlEngine`](https://www.npmjs.com/package/@wazootech/sparql-engine)
 has a `createTransaction` hook
-([`WazooSparqlTransaction`](https://jsr.io/@wazoo/sparql-engine/doc/~/WazooSparqlTransaction)):
+([`WazooSparqlTransaction`](https://www.npmjs.com/package/@wazootech/sparql-engine)):
 
 ```ts
 interface WazooSparqlTransaction {
@@ -43,12 +43,12 @@ of that interface.
 
 `SqliteStore` (`src/sqlite/rdfjs-store/sqlite-store.ts`) is an RDF/JS Store +
 transaction factory backed by Deno/Node's built-in `node:sqlite`
-(`DatabaseSync`), shipped as the `@worlds/sqlite` package — importing
-`@worlds/sqlite` is the opt-in that loads `node:sqlite`; the engine itself never
+(`DatabaseSync`), shipped as the `@wazootech/worlds-sqlite` package — importing
+`@wazootech/worlds-sqlite` is the opt-in that loads `node:sqlite`; the engine itself never
 does:
 
 ```ts
-import { SqliteStore } from "@worlds/sqlite";
+import { SqliteStore } from "@wazootech/worlds-sqlite";
 
 const store = new SqliteStore({ path: "data.sqlite" });
 const engine = new WazooSparqlEngine({
@@ -159,7 +159,7 @@ script and publish dry run.
 | Postgres via `node:postgres` | Mature, server-side                        | Heaviest integration                  |
 
 The engine-side contract
-([`WazooSparqlTransaction`](https://jsr.io/@wazoo/sparql-engine/doc/~/WazooSparqlTransaction))
+([`WazooSparqlTransaction`](https://www.npmjs.com/package/@wazootech/sparql-engine))
 is intentionally minimal (add/delete/commit/rollback), so any of these can slot
 in without engine changes.
 

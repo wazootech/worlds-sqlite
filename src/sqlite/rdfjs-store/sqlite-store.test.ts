@@ -7,7 +7,7 @@ import type * as rdfjs from "@rdfjs/types";
 import { DataFactory } from "n3";
 import { sameRdfTerm } from "@/sqlite/term/term-key.ts";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 
 const { namedNode, literal, quad, defaultGraph } = DataFactory;
 

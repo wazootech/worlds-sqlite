@@ -1,6 +1,6 @@
-import type { QuadFilter } from "@worlds/sdk/quad-store";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import type { TextSplitterInterface } from "@worlds/sdk/search-index/quad-chunker";
+import type { QuadFilter } from "@wazootech/worlds-sdk/quad-store";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 import {
   buildChunkFtsValue,
   type SqlCommitDriver,
