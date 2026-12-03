@@ -69,6 +69,7 @@
     "bench:check": "bun benchmarks/bench-check.ts",
     "build": "tsdown",
     "check:package": "bun scripts/check-package.ts",
+    "mutation": "stryker run",
     "ci": "bun run fmt:check && bun run lint && bun run check && bun run test && bun run examples:check && bun run sql-core:purity"
   },
   "dependencies": {
@@ -82,6 +83,7 @@
   "devDependencies": {
     "@std/assert": "npm:@jsr/std__assert@^1.0.19",
     "@std/path": "npm:@jsr/std__path@^1.1.6",
+    "@stryker-mutator/core": "10.1.1",
     "@types/n3": "1.26.1",
     "@types/node": "^26.2.0",
     "mitata": "1.0.34",
