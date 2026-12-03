@@ -15,3 +15,20 @@ test("sanitizeFtsQuery - strips punctuation, stopwords, and lowercases", () => {
   assertEquals(sanitizeFtsQuery("مرحبا"), '"مرحبا"');
   assertEquals(sanitizeFtsQuery('quote "phrase"'), '"quote" "phrase"');
 });
+
+test("sanitizeFtsQuery - splits a word where the tokenizer does", () => {
+  const cases: Array<[string, string]> = [
+    ["covid-19", '"covid 19"'],
+    ["the covid-19 vaccine", '"covid 19" "vaccine"'],
+    ["Ethan's dog", '"ethan s" "dog"'],
+    ["(node.js),", '"node js"'],
+    ["a--b__c", '"a b c"'],
+    ['say"hi"', '"say hi"'],
+    ["it's raining", '"raining"'],
+    ["it's", '"it s"'],
+    ["", ""],
+  ];
+  for (const [query, expected] of cases) {
+    assertEquals(sanitizeFtsQuery(query), expected, query);
+  }
+});
