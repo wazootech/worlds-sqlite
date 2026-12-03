@@ -235,8 +235,8 @@ export interface SqliteStoreOptions {
 
 /**
  * SqliteTransactionImpl buffers a SPARQL update patch and applies it
- * atomically on commit. Deletes run before inserts, and a delete followed by
- * an insert of the same quad nets to the insert.
+ * atomically on commit. The last operation on a quad wins, whether or not the
+ * quad is stored.
  */
 class SqliteTransactionImpl implements SqliteTransaction {
   /** quad key -> quad, for insert; a Map keeps the last insert of a key. */
@@ -252,9 +252,8 @@ class SqliteTransactionImpl implements SqliteTransaction {
   }
 
   public delete(quad: rdfjs.Quad): void {
-    if (this.inserted.delete(quadKey(quad))) {
-      return; // add + delete of the same quad nets to nothing
-    }
+    // The quad may also be stored, so dropping a buffered insert is not enough.
+    this.inserted.delete(quadKey(quad));
     this.deleted.add(quadKey(quad));
   }
 
