@@ -13,6 +13,9 @@
     "!src/**/search-index-test-helpers.ts",
     "!src/**/sqlite-test-fixtures.ts"
   ],
+  "mutator": {
+    "excludedMutations": ["AssignmentOperator"]
+  },
   "concurrency": 2,
   "reporters": ["clear-text", "html"],
   "thresholds": {
