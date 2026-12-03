@@ -8,11 +8,11 @@ test("requireBase keeps a file: module URL", () => {
   assertEquals(requireBase(url), url);
 });
 
-test("requireBase gives a remote (JSR) module a base createRequire accepts", () => {
-  // jsr: imports resolve to https://jsr.io/..., which createRequire rejects;
-  // 0.7.1 and 0.7.2 failed every default `new SqliteStore({ path })` there.
+test("requireBase gives a remote module a base createRequire accepts", () => {
+  // 0.7.1 and 0.7.2 failed every default `new SqliteStore({ path })` when Deno
+  // loaded them from https://jsr.io/..., because createRequire rejects that base.
   const base = requireBase(
-    "https://jsr.io/@worlds/sqlite/0.7.2/src/sqlite/rdfjs-store/sqlite-store.ts",
+    "https://esm.sh/@wazootech/worlds-sqlite/dist/index.js",
   );
   assertEquals(base.startsWith("file:"), true);
   const { DatabaseSync } = createRequire(base)(

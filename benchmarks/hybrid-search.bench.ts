@@ -1,7 +1,7 @@
 import { bench, runBenches } from "./shared/bench.ts";
 import { DatabaseSync } from "node:sqlite";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import { SqliteConnectionDriver } from "@/sqlite/sqlite-connection-driver.ts";
 import { initializeSqliteSchema } from "@/sqlite/initialize-sqlite-schema.ts";
 import { SqliteSchemaBuilder } from "@/sqlite/schema/sqlite-schema-builder.ts";

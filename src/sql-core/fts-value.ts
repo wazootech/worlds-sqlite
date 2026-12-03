@@ -1,4 +1,4 @@
-import type { ChunkRowPayload } from "@worlds/sdk/search-index/quad-chunker";
+import type { ChunkRowPayload } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 
 /**
  * buildChunkFtsValue returns the exact text indexed for FTS and semantic

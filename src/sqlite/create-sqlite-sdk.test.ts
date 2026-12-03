@@ -2,7 +2,7 @@ import { test } from "node:test";
 import { assertEquals, assertExists } from "@std/assert";
 import { DataFactory } from "n3";
 import { createSqliteWorldsSdk } from "./create-sqlite-sdk.ts";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 
 const { quad, namedNode, literal } = DataFactory;
 

@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import { assert, assertEquals } from "@std/assert";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import { runCommitConformanceSuite } from "@worlds/sdk/testing";
+import { runCommitConformanceSuite } from "@wazootech/worlds-sdk/testing";
 import type {
   CommitConformanceContract,
   CommitConformanceSubject,
-} from "@worlds/sdk/testing";
+} from "@wazootech/worlds-sdk/testing";
 import { commitSqlPatch } from "@/sql-core/mod.ts";
 import { type FakeLimits, FakeSqlStore } from "./sql-commit.fake.ts";
 import { fakeStatementWeight } from "./sql-commit-dialect.fake.ts";

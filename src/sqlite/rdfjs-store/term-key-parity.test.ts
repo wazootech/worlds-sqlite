@@ -1,4 +1,4 @@
-// Term-key parity: @worlds/sqlite's row keys must never diverge from the
+// Term-key parity: @wazootech/worlds-sqlite's row keys must never diverge from the
 // engine's, since both packages key quads by RDF-term identity. The store
 // owns its copy of termKey (it must not import the engine), so this suite
 // pins the two implementations together on a term corpus covering every
@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import { assertEquals } from "@std/assert";
 import { DataFactory } from "n3";
-import { termKey as engineTermKey } from "@wazoo/sparql-engine/term";
+import { termKey as engineTermKey } from "@wazootech/sparql-engine/term";
 import { termKey as localTermKey } from "@/sqlite/term/term-key.ts";
 
 const { namedNode, blankNode, variable, literal, defaultGraph, quad } =
@@ -31,7 +31,7 @@ const corpus = [
   quad(ex("s"), ex("p"), quad(ex("a"), ex("b"), ex("c"))),
 ];
 
-test("term-key parity — @worlds/sqlite matches @wazoo/sparql-engine on the term corpus", () => {
+test("term-key parity — @wazootech/worlds-sqlite matches @wazootech/sparql-engine on the term corpus", () => {
   for (const term of corpus) {
     assertEquals(
       localTermKey(term),

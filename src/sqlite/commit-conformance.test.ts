@@ -2,13 +2,13 @@ import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { DataFactory } from "n3";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import type * as rdfjs from "@rdfjs/types";
-import { runCommitConformanceSuite } from "@worlds/sdk/testing";
+import { runCommitConformanceSuite } from "@wazootech/worlds-sdk/testing";
 import type {
   CommitConformanceContract,
   CommitConformanceSubject,
-} from "@worlds/sdk/testing";
+} from "@wazootech/worlds-sdk/testing";
 import { SqliteQuadStore } from "@/sqlite/quad-store/sqlite-quad-store.ts";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
 import {

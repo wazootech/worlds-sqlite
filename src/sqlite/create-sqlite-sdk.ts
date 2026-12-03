@@ -1,10 +1,10 @@
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import type { QuadCriteria, WorldsSdkInterface } from "@worlds/sdk";
-import { WorldsSdk } from "@worlds/sdk";
-import type { SearchIndexOnImport } from "@worlds/sdk/search-index";
-import type { EmbeddingService } from "@worlds/sdk/search-index/embedding-service";
-import type { TextSplitterInterface } from "@worlds/sdk/search-index/quad-chunker";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import type { QuadCriteria, WorldsSdkInterface } from "@wazootech/worlds-sdk";
+import { WorldsSdk } from "@wazootech/worlds-sdk";
+import type { SearchIndexOnImport } from "@wazootech/worlds-sdk/search-index";
+import type { EmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
+import type { TextSplitterInterface } from "@wazootech/worlds-sdk/search-index/quad-chunker";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 import type {
   AnySyncSqliteHandle,
   SyncSqliteHandleFactory,
@@ -98,7 +98,7 @@ export type SqliteWorldsSdk = WorldsSdkInterface & { close(): void };
  * SqliteConnectionDriver over the handle, a SqliteSchemaBuilder, a
  * SqliteSearchQueryBuilder (FTS5 keyword + optional sqlite-vec vector, JS-side
  * RRF), and a SqliteStore read path — mirroring createLibsqlSdk from
- * @worlds/libsql. When the sqlite-vec extension cannot be loaded, the whole
+ * @wazootech/worlds-libsql. When the sqlite-vec extension cannot be loaded, the whole
  * vector surface degrades to keyword-only.
  */
 export async function createSqliteWorldsSdk(

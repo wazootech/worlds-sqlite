@@ -1,8 +1,8 @@
 import process from "node:process";
 import { bench } from "./bench.ts";
-import { WorldsSdk, type WorldsSdkInterface } from "@worlds/sdk";
-import { RdfjsQuadStore, RdfjsSearchIndex } from "@worlds/sdk/rdfjs";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import { WorldsSdk, type WorldsSdkInterface } from "@wazootech/worlds-sdk";
+import { RdfjsQuadStore, RdfjsSearchIndex } from "@wazootech/worlds-sdk/rdfjs";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
 import { generateSyntheticQuads } from "./synthetic-data.ts";
 

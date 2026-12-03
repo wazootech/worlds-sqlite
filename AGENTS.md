@@ -1,6 +1,6 @@
 # AI agent coding guidelines
 
-- This repo is the standalone `@worlds/sqlite` package and the **source of truth
+- This repo is the standalone `@wazootech/worlds-sqlite` package and the **source of truth
   for SQLite-family SQL logic**. Keep imports local to this repo and use
   `@/sqlite/...` for in-repo absolute imports.
 - **`src/sql-core/` must stay driver-free.** Modules there may only emit inert
@@ -8,9 +8,19 @@
   `@libsql/client`, `sqlite-vec`, or any other driver/extension. The
   allowlist-based gate is `bun run sql-core:purity`; extend its allowlist only
   for shared, driver-free dependencies.
-- Public exports live in `jsr.json` and are mirrored in `package.json`; keep
-  `src/mod.ts` as the root barrel and `src/sql-core/mod.ts` as the
-  `./sql-core` barrel.
+- Public exports live in `exports` in `package.json`, with a matching `entry` in
+  `tsdown.config.ts`; keep `src/mod.ts` as the root barrel and
+  `src/sql-core/mod.ts` as the `./sql-core` barrel.
+  `scripts/package-exports.json` lists every exported name: update it when you add
+  or remove one on purpose.
+- The published package is `dist/`, which `bun run build` makes. Nothing is
+  bundled into it: `deps` in `tsdown.config.ts` fails the build if that changes.
+  `dependencies` holds what the built files import, plus `@langchain/core`, which
+  `@langchain/textsplitters` needs but doesn't install itself.
+- After a change to exports, dependencies or the build, run
+  `bun run build && bun run check:package`. Merging a new `version` to `main`
+  publishes it to npm (see [Releases](README.md#releases)). Never run
+  `npm publish` by hand.
 - Follow the existing JSDoc and naming style in the source files (symbol-name
   first sentence; file names match the dominant exported symbol).
 - Set up with `bun install` (Bun 1.4.5 or newer). Run `bun run fmt` before

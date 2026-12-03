@@ -10,7 +10,7 @@
  * `WazooSparqlEngine` for SPARQL read/write.
  */
 import { DataFactory } from "n3";
-import { WazooSparqlEngine } from "@wazoo/sparql-engine";
+import { WazooSparqlEngine } from "@wazootech/sparql-engine";
 import { SqliteStore } from "@/sqlite/rdfjs-store/mod.ts";
 
 const { namedNode, literal, quad, defaultGraph } = DataFactory;

@@ -3,11 +3,11 @@
  *
  * The SQLite quad primitive for the Worlds ecosystem, packaged with the
  * worlds impl per the agreed pattern (the RDF/JS store lives inside the
- * worlds backend: `LibsqlRdfjsStore` in `@worlds/libsql`, `PostgresRdfjsStore`
- * in `@worlds/postgres`, `SqliteStore` here). Extracted from
- * `@wazoo/sparql-engine/sqlite` (v0.3.x) and re-based on the shared Worlds
+ * worlds backend: `LibsqlRdfjsStore` in `@wazootech/worlds-libsql`, `PostgresRdfjsStore`
+ * in `@wazootech/worlds-postgres`, `SqliteStore` here). Extracted from
+ * `@wazootech/sparql-engine/sqlite` (v0.3.x) and re-based on the shared Worlds
  * stack: the engine's zero-dependency `DataFactory` (the same one
- * `@worlds/sdk` uses) and the term identity in
+ * `@wazootech/worlds-sdk` uses) and the term identity in
  * `src/sqlite/term/term-key.ts` (parity-tested against the engine).
  *
  * The engine remains store-agnostic and consumes this store through its
@@ -42,7 +42,7 @@
  */
 import type * as rdfjs from "@rdfjs/types";
 import { createRequire } from "node:module";
-import { DataFactory } from "@wazoo/sparql-engine";
+import { DataFactory } from "@wazootech/sparql-engine";
 import type {
   AnySyncSqliteHandle,
   SyncSqliteHandleFactory,

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { assertEquals } from "@std/assert";
 import { DataFactory } from "n3";
-import type { ReindexRequest } from "@worlds/sdk/search-index";
+import type { ReindexRequest } from "@wazootech/worlds-sdk/search-index";
 import { SqliteStore } from "@/sqlite/rdfjs-store/sqlite-store.ts";
 import { SqliteQuadStore } from "@/sqlite/quad-store/sqlite-quad-store.ts";
 import { SqliteSearchIndex } from "./sqlite-search-index.ts";

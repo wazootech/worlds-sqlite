@@ -1,4 +1,4 @@
-import type { QuadFilter } from "@worlds/sdk";
+import type { QuadFilter } from "@wazootech/worlds-sdk";
 import type { SqlStatement } from "./sql-statement.ts";
 
 /**

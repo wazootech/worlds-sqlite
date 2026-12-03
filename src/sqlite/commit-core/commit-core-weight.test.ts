@@ -2,7 +2,7 @@ import { test } from "node:test";
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { DataFactory } from "n3";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import { FakeEmbeddingService } from "@worlds/sdk/search-index/embedding-service";
+import { FakeEmbeddingService } from "@wazootech/worlds-sdk/search-index/embedding-service";
 import type { SqlDialect } from "@/sql-core/mod.ts";
 import { commitSqlPatch } from "@/sql-core/mod.ts";
 import { type FakeLimits, FakeSqlStore } from "./sql-commit.fake.ts";

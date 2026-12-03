@@ -18,8 +18,8 @@
  */
 import { test } from "node:test";
 import { assertEquals } from "@std/assert";
-import { createMemoryWorldsSdk } from "@worlds/sdk/memory";
-import { parityCorpus, runParitySuite } from "@worlds/sdk/testing";
+import { createMemoryWorldsSdk } from "@wazootech/worlds-sdk/memory";
+import { parityCorpus, runParitySuite } from "@wazootech/worlds-sdk/testing";
 import { createSqliteWorldsSdk } from "./create-sqlite-sdk.ts";
 
 const CHUNKER_DIVERGENT_FIXTURE = "chunkBoundaryWorld";

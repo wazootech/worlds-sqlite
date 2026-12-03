@@ -1,5 +1,8 @@
-import type { Patch, TransactionContext } from "@worlds/sdk/quad-store";
-import { prepareCommit } from "@worlds/sdk/search-index";
+import type {
+  Patch,
+  TransactionContext,
+} from "@wazootech/worlds-sdk/quad-store";
+import { prepareCommit } from "@wazootech/worlds-sdk/search-index";
 import type {
   SqlCommitDriver,
   SqlCommitOptions,
@@ -34,7 +37,7 @@ function limitsFor<S>(
 /**
  * commitSqlPatch is the one commit sequence every SQL backend runs:
  *
- * 1. `prepareCommit` from `@worlds/sdk`, entirely before any write: filter and
+ * 1. `prepareCommit` from `@wazootech/worlds-sdk`, entirely before any write: filter and
  *    hash, plan (project chunks in this commit, rebuild after it, or neither),
  *    select the novel quads with `driver.lookupExisting` and `dialect.keyOf`,
  *    then chunk and embed them. An embedding failure always throws and writes

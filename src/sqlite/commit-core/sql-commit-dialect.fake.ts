@@ -1,5 +1,5 @@
 import type * as rdfjs from "@rdfjs/types";
-import type { EmbeddedChunk } from "@worlds/sdk/search-index/quad-chunker";
+import type { EmbeddedChunk } from "@wazootech/worlds-sdk/search-index/quad-chunker";
 import type { SqlDialect } from "@/sql-core/mod.ts";
 
 /** FakeStatement is the statement type of the in-memory fake backend. */

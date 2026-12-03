@@ -9,7 +9,7 @@
  *   injected registrar (node:test's or bun:test's `test`);
  * - it asserts with node:assert (a zero-dependency builtin on Node, Bun, and
  *   Deno) instead of @std/assert, keeping the Bun CI job
- *   free of jsr-only test dependencies;
+ *   free of test dependencies that only JSR has;
  * - handles come from the injected `makeHandle` / `createHandleFromPath`, so
  *   each runtime wrapper supplies its own builtin.
  *

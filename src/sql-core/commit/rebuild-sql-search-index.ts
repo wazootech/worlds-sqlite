@@ -1,8 +1,8 @@
-import type { QuadFilter } from "@worlds/sdk/quad-store";
+import type { QuadFilter } from "@wazootech/worlds-sdk/quad-store";
 import {
   type ChunkRebuildDriver,
   rebuildSearchIndex,
-} from "@worlds/sdk/search-index";
+} from "@wazootech/worlds-sdk/search-index";
 import type {
   SqlCommitDriver,
   SqlDialect,

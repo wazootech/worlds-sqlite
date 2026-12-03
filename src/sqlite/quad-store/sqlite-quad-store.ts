@@ -4,13 +4,13 @@ import type {
   ExportResponse,
   ImportRequest,
   QuadStoreInterface,
-} from "@worlds/sdk/quad-store";
+} from "@wazootech/worlds-sdk/quad-store";
 import {
   exportFromRdfjsStore,
   importViaTransaction,
   Transaction,
-} from "@worlds/sdk/quad-store";
-import type { SearchIndexOnImport } from "@worlds/sdk/search-index";
+} from "@wazootech/worlds-sdk/quad-store";
+import type { SearchIndexOnImport } from "@wazootech/worlds-sdk/search-index";
 import { commitSqlPatch } from "@/sql-core/mod.ts";
 import type { SqliteStore } from "../rdfjs-store/sqlite-store.ts";
 import {
