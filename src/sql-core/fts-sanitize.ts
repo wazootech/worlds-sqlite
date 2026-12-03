@@ -57,26 +57,36 @@ export const FTS_STOPWORDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * sanitizeFtsQuery defends SQLite-family FTS5 engines against parsing crash
- * vectors by splitting inputs into safe token fragments (Unicode letters,
- * numbers, and combining marks — the FTS5 unicode61 tokenizer handles the
- * rest), stripping filler words, and wrapping the remaining content words in
- * explicit quotes.
+ * sanitizeFtsQuery turns user input into a safe FTS5 query: every word becomes
+ * one quoted string, so nothing in the input is read as FTS5 syntax, and filler
+ * words are dropped.
+ *
+ * Only letters, numbers and combining marks stay. Other characters become a
+ * space, because the unicode61 tokenizer splits stored text there too: it
+ * stores "covid-19" as "covid" and "19", and the quoted string "covid 19"
+ * matches those two next to each other. Removing the hyphen would search for
+ * "covid19", which is never stored.
  *
  * Returns an empty string when the query contains no searchable tokens
  * (e.g. pure punctuation); callers must treat that as "no keyword match"
  * rather than emitting `MATCH ""` (which crashes FTS5).
  */
 export function sanitizeFtsQuery(query: string): string {
-  const tokens = query
+  const words = query
     .split(/\s+/)
-    .map((token) => token.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ""))
-    .filter((token) => token.length > 0);
+    .map((word) =>
+      word
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")
+        .trim(),
+    )
+    .filter((word) => word.length > 0);
 
-  const filteredTokens = tokens.filter((token) => !FTS_STOPWORDS.has(token));
-  const normalizedTokens = filteredTokens.length > 0 ? filteredTokens : tokens;
-
-  return normalizedTokens
-    .map((token) => `"${token.replace(/"/g, "")}"`)
+  // "it's" is the filler word "its", not the phrase "it s".
+  const contentWords = words.filter(
+    (word) => !FTS_STOPWORDS.has(word.replaceAll(" ", "")),
+  );
+  return (contentWords.length > 0 ? contentWords : words)
+    .map((word) => `"${word}"`)
     .join(" ");
 }

@@ -162,8 +162,8 @@ async function createFixture(options: CreateOptions): Promise<{
   const subject: CommitConformanceSubject = {
     async commit(patch, context) {
       const transaction = quadStore.createTransaction();
-      transaction.addQuads(patch.insertions ?? []);
       transaction.removeQuads(patch.deletions ?? []);
+      transaction.addQuads(patch.insertions ?? []);
       await transaction.commit(context);
     },
     async storedQuads() {

@@ -202,6 +202,24 @@ test("SqliteStore - add then delete of the same quad nets to nothing", async () 
   store.close();
 });
 
+test("SqliteStore - the last operation on a stored quad wins", async () => {
+  const store = new SqliteStore({ path: ":memory:" });
+  store.addQuad(quad(alice, name, literal("Alice")));
+
+  const kept = store.createTransaction();
+  kept.delete(quad(alice, name, literal("Alice")));
+  kept.add(quad(alice, name, literal("Alice")));
+  await kept.commit();
+  assertEquals(store.size, 1);
+
+  const removed = store.createTransaction();
+  removed.add(quad(alice, name, literal("Alice")));
+  removed.delete(quad(alice, name, literal("Alice")));
+  await removed.commit();
+  assertEquals(store.size, 0);
+  store.close();
+});
+
 test("SqliteStore - deleteGraph clears exactly one graph", () => {
   const store = new SqliteStore({ path: ":memory:" });
   store.addQuad(quad(alice, name, literal("A"), graphA));

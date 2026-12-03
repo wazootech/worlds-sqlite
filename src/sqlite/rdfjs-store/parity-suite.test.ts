@@ -25,7 +25,10 @@ function createSqliteWorldsSdk(): WorldsSdk {
   const store = new SqliteStore({ path: ":memory:" });
   return new WorldsSdk({
     quadStore: new RdfjsQuadStore({ store }),
-    sparqlEngine: new WazooSparqlEngine({ store }),
+    sparqlEngine: new WazooSparqlEngine({
+      store,
+      createTransaction: () => store.createTransaction(),
+    }),
     searchIndex: new RdfjsSearchIndex(store),
   });
 }
