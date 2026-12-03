@@ -26,11 +26,12 @@
 - Set up with `bun install` (Bun 1.4.5 or newer). Run `bun run fmt` before
   committing, then `bun run ci` before merging. Benchmarks that could shift with
   query changes: check the CI bench gate (see `benchmarks/README.md`).
-- `bun run mutation` finds gaps in the tests: Stryker changes the code in small ways
-  and lists every change that no test notices. It runs each week
-  ([`mutation.yml`](.github/workflows/mutation.yml)) and only reports. Locally, run
-  one file: `bun run mutation --mutate src/sql-core/fts-value.ts`. Some survivors behave
-  the same as the original, so don't write a test just to raise the score.
+- After writing tests, run `bun run mutation --mutate src/sql-core/fts-value.ts` on
+  the source files they cover, one by one or with commas. Add `:10-40` to a path to
+  check only those lines. Stryker changes the code in small ways and lists each
+  change that no test noticed ("Survived"). Read that list: each one is a gap in the
+  tests, or a change that makes no difference. Don't write a test just to raise the
+  score, and don't run it in CI.
 - `code-health.yml` fails on a file over 120 lines of code (300 for tests);
   files that were already over it are listed there with a ceiling that only
   shrinks. A `TODO`/`FIXME` without an issue link only warns. The family-wide
