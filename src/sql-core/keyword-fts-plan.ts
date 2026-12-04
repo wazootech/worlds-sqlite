@@ -26,7 +26,8 @@ export function generatePlaceholders(count: number): string {
 /**
  * buildIncludeExcludeFilterClauses builds parameterized WHERE fragments from a
  * QuadFilter using the given column mapping (shared verbatim across the
- * sqlite and libsql query builders).
+ * sqlite, libsql and D1 query builders). Each list is one JSON parameter,
+ * whatever its length, because D1 allows 100 parameters per query.
  */
 export function buildIncludeExcludeFilterClauses(
   filter: QuadFilter | undefined,
@@ -70,9 +71,10 @@ export function buildIncludeExcludeFilterClauses(
 
   for (const { values, column, operator } of filterConfigurations) {
     if (values?.length) {
-      const placeholders = generatePlaceholders(values.length);
-      whereClauses.push(`${column} ${operator} (${placeholders})`);
-      filterArgs.push(...values);
+      whereClauses.push(
+        `${column} ${operator} (SELECT value FROM json_each(?))`,
+      );
+      filterArgs.push(JSON.stringify(values));
     }
   }
 

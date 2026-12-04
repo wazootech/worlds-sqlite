@@ -12,7 +12,7 @@ test("generatePlaceholders - comma-delimited bound variables", () => {
   assertEquals(generatePlaceholders(3), "?, ?, ?");
 });
 
-test("buildIncludeExcludeFilterClauses - renders IN/NOT IN with args", () => {
+test("buildIncludeExcludeFilterClauses - binds each list as one JSON parameter", () => {
   const { whereClauses, filterArgs } = buildIncludeExcludeFilterClauses(
     {
       include: { graphs: ["urn:g1", "urn:g2"] },
@@ -25,10 +25,10 @@ test("buildIncludeExcludeFilterClauses - renders IN/NOT IN with args", () => {
     },
   );
   assertEquals(whereClauses, [
-    "chunks.subject NOT IN (?)",
-    "chunks.graph IN (?, ?)",
+    "chunks.subject NOT IN (SELECT value FROM json_each(?))",
+    "chunks.graph IN (SELECT value FROM json_each(?))",
   ]);
-  assertEquals(filterArgs, ["urn:secret", "urn:g1", "urn:g2"]);
+  assertEquals(filterArgs, ['["urn:secret"]', '["urn:g1","urn:g2"]']);
 });
 
 test("buildKeywordFtsStatement - FTS5 plan with RRF scoring and stable arg order", () => {
