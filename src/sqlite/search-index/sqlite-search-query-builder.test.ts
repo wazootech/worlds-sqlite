@@ -22,8 +22,13 @@ test("SqliteSearchQueryBuilder - keyword plan with filters and limits", () => {
   assertEquals(plan.mode, "keyword");
   if (plan.mode === "keyword") {
     assertEquals(plan.statement.sql.includes("chunks_fts MATCH ?"), true);
-    assertEquals(plan.statement.sql.includes("chunks.graph IN (?)"), true);
-    assertEquals(plan.statement.args, ['"needle"', 5, "urn:g", 5]);
+    assertEquals(
+      plan.statement.sql.includes(
+        "chunks.graph IN (SELECT value FROM json_each(?))",
+      ),
+      true,
+    );
+    assertEquals(plan.statement.args, ['"needle"', 5, '["urn:g"]', 5]);
   }
 });
 
