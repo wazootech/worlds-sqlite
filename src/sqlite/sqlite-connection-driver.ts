@@ -1,5 +1,6 @@
 import type { AnySyncSqliteHandle } from "./any-sync-sqlite-handle.ts";
 import type { SqlStatement } from "@/sql-core/sql-statement.ts";
+import { rollbackAfter } from "@/sqlite/rollback-after.ts";
 
 /**
  * SqlStatement is the shared parameterized plan type from sql-core
@@ -98,8 +99,7 @@ export class SqliteConnectionDriver {
       this.db.exec("COMMIT");
       return Promise.resolve();
     } catch (error) {
-      this.db.exec("ROLLBACK");
-      return Promise.reject(error);
+      return Promise.reject(rollbackAfter(this.db, error));
     }
   }
 
@@ -127,8 +127,7 @@ export class SqliteConnectionDriver {
       this.db.exec("COMMIT");
       return result;
     } catch (error) {
-      this.db.exec("ROLLBACK");
-      throw error;
+      throw rollbackAfter(this.db, error);
     }
   }
 

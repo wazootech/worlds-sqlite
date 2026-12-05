@@ -11,10 +11,13 @@
  */
 import { Database } from "bun:sqlite";
 import { test } from "bun:test";
+import { runCommitFaultSuite } from "./commit-fault-suite.ts";
 import { runSqliteRuntimePortabilitySuite } from "./sqlite-runtime-portability-suite.ts";
 
-runSqliteRuntimePortabilitySuite(test, {
+const options = {
   label: "bun:sqlite",
   makeHandle: () => new Database(":memory:"),
-  createHandleFromPath: (path) => new Database(path),
-});
+  createHandleFromPath: (path: string) => new Database(path),
+};
+runSqliteRuntimePortabilitySuite(test, options);
+runCommitFaultSuite(test, options);

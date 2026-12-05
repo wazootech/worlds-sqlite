@@ -47,6 +47,7 @@ import type {
   AnySyncSqliteHandle,
   SyncSqliteHandleFactory,
 } from "@/sqlite/any-sync-sqlite-handle.ts";
+import { rollbackAfter } from "@/sqlite/rollback-after.ts";
 import { termKey } from "@/sqlite/term/term-key.ts";
 import { requireBase } from "@/sqlite/rdfjs-store/require-base.ts";
 import { MemoryStream } from "@/sqlite/rdfjs-store/memory-stream.ts";
@@ -272,8 +273,7 @@ class SqliteTransactionImpl implements SqliteTransaction {
       db.exec("COMMIT");
       return Promise.resolve();
     } catch (error) {
-      db.exec("ROLLBACK");
-      return Promise.reject(error);
+      return Promise.reject(rollbackAfter(db, error));
     }
   }
 
