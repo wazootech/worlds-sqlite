@@ -7,10 +7,13 @@
  */
 import { test } from "node:test";
 import { createNodeSqliteHandle } from "@/sqlite/node-sqlite-handle.ts";
+import { runCommitFaultSuite } from "./commit-fault-suite.ts";
 import { runSqliteRuntimePortabilitySuite } from "./sqlite-runtime-portability-suite.ts";
 
-runSqliteRuntimePortabilitySuite((name, fn) => test(name, fn), {
+const options = {
   label: "node:sqlite",
   makeHandle: () => createNodeSqliteHandle(":memory:"),
-  createHandleFromPath: (path) => createNodeSqliteHandle(path),
-});
+  createHandleFromPath: (path: string) => createNodeSqliteHandle(path),
+};
+runSqliteRuntimePortabilitySuite((name, fn) => test(name, fn), options);
+runCommitFaultSuite((name, fn) => test(name, fn), options);
