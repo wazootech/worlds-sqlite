@@ -100,31 +100,43 @@ export interface BuildKeywordFtsStatementOptions {
  * buildKeywordFtsStatement emits the FTS5 keyword branch plan over the
  * `chunks`/`chunks_fts` pair: an fts_matches CTE ranked by FTS5 rank, joined
  * back to chunks so subject/predicate/graph/value ride along, scored with
- * reciprocal rank fusion. Callers fuse this branch with their own vector
- * branch (JS-side or in-SQL) — sql-core never assumes a fusion locus.
+ * reciprocal rank fusion. With a filter, the CTE joins chunks and applies it
+ * before its LIMIT, so facts outside the filter cannot fill the candidate
+ * window. Callers fuse this branch with their own vector branch (JS-side or
+ * in-SQL) — sql-core never assumes a fusion locus.
  */
 export function buildKeywordFtsStatement(
   options: BuildKeywordFtsStatementOptions,
 ): SqlStatement {
   const { sanitizedQuery, limit, whereFilter, filterArgs } = options;
+  const filtered = whereFilter.length > 0;
 
-  const args: (string | number)[] = [
-    sanitizedQuery,
-    limit,
-    ...filterArgs,
-    limit,
-  ];
-
-  const sql = `
-      WITH fts_matches AS (
-        SELECT
+  // Without a filter, rank the FTS rows alone: no join before the LIMIT.
+  const matches = filtered
+    ? `SELECT
+          chunks.id AS rowid,
+          row_number() OVER (ORDER BY chunks_fts.rank) AS rank_number
+        FROM
+          chunks_fts
+          JOIN chunks ON chunks.id = chunks_fts.rowid AND chunks_fts MATCH ?
+        ${whereFilter}
+        ORDER BY
+          chunks_fts.rank
+        LIMIT ?`
+    : `SELECT
           rowid,
           row_number() OVER (ORDER BY rank) AS rank_number
         FROM
           chunks_fts
         WHERE
           chunks_fts MATCH ?
-        LIMIT ?
+        ORDER BY
+          rank
+        LIMIT ?`;
+
+  const sql = `
+      WITH fts_matches AS (
+        ${matches}
       ), final AS (
         SELECT
           chunks.id AS chunk_id,
@@ -136,12 +148,12 @@ export function buildKeywordFtsStatement(
         FROM
           fts_matches
           JOIN chunks ON chunks.id = fts_matches.rowid
-        ${whereFilter}
         ORDER BY
           combined_rank DESC
         LIMIT ?
       )
       SELECT * FROM final;
     `;
-  return { sql, args };
+  // Match expression, filter binds, candidate limit, then the final limit.
+  return { sql, args: [sanitizedQuery, ...filterArgs, limit, limit] };
 }

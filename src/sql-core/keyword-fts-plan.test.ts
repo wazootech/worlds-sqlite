@@ -43,6 +43,21 @@ test("buildKeywordFtsStatement - FTS5 plan with RRF scoring and stable arg order
     statement.sql.includes(`1.0 / (${RRF_FUSION_K} + fts_matches.rank_number)`),
     true,
   );
-  // Match expression, candidate limit, filter binds, then the final limit.
-  assertEquals(statement.args, ['"needle"', 5, "urn:g", 5]);
+  // Match expression, filter binds, candidate limit, then the final limit:
+  // the filter applies before the candidate limit.
+  assertEquals(statement.args, ['"needle"', "urn:g", 5, 5]);
+  const [matches] = statement.sql.split("final AS");
+  assertEquals(matches.includes("chunks.graph IN (?)"), true);
+});
+
+test("buildKeywordFtsStatement - no join before the limit without a filter", () => {
+  const statement = buildKeywordFtsStatement({
+    sanitizedQuery: '"needle"',
+    limit: 5,
+    whereFilter: "",
+    filterArgs: [],
+  });
+  const [matches] = statement.sql.split("final AS");
+  assertEquals(matches.includes("JOIN chunks"), false);
+  assertEquals(statement.args, ['"needle"', 5, 5]);
 });
