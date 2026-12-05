@@ -28,7 +28,8 @@ test("SqliteSearchQueryBuilder - keyword plan with filters and limits", () => {
       ),
       true,
     );
-    assertEquals(plan.statement.args, ['"needle"', 5, '["urn:g"]', 5]);
+    // The filter binds come before the candidate limit: it applies first.
+    assertEquals(plan.statement.args, ['"needle"', '["urn:g"]', 5, 5]);
   }
 });
 
@@ -43,6 +44,27 @@ test("SqliteSearchQueryBuilder - vector-only plan when no keyword tokens", () =>
       plan.statement.sql.includes("embedding MATCH ? AND k = ?"),
       true,
     );
+    // Without a filter, the KNN query has no rowid constraint.
+    assertEquals(plan.statement.sql.includes("rowid IN"), false);
+    assertEquals(plan.statement.args, ["[0,0]", 10, 10]);
+  }
+});
+
+test("SqliteSearchQueryBuilder - filtered vector plan filters inside the KNN query", () => {
+  const plan = builder.buildSearchQuery(
+    { query: "!!!", exclude: { subjects: ["urn:s"] } },
+    { vectorJson: "[0,0]", limit: 10 },
+  );
+  assertEquals(plan.mode, "vector");
+  if (plan.mode === "vector") {
+    const [knn] = plan.statement.sql.split("final AS");
+    assertEquals(
+      knn.includes(
+        "k = ? AND rowid IN (SELECT chunks.id FROM chunks WHERE chunks.subject NOT IN",
+      ),
+      true,
+    );
+    assertEquals(plan.statement.args, ["[0,0]", 10, '["urn:s"]', 10]);
   }
 });
 
