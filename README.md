@@ -1,5 +1,8 @@
 # @wazootech/worlds-sqlite
 
+[![npm](https://img.shields.io/npm/v/%40wazootech%2Fworlds-sqlite)](https://www.npmjs.com/package/@wazootech/worlds-sqlite)
+[![npm downloads](https://img.shields.io/npm/dm/%40wazootech%2Fworlds-sqlite)](https://www.npmjs.com/package/@wazootech/worlds-sqlite)
+
 Local synchronous-SQLite durable backend for the Worlds client
 ([`@wazootech/worlds-sdk`](https://www.npmjs.com/package/@wazootech/worlds-sdk)) — single-process, local-file
 storage over `node:sqlite` (Node/Deno) or `bun:sqlite` (Bun), with optional
