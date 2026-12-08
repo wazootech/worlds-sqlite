@@ -28,9 +28,14 @@ export function quadKeyFor(quad: rdfjs.Quad): QuadKey {
   ];
 }
 
-/** quadKeyString joins a QuadKey into a single comparable string. */
+/**
+ * quadKeyString encodes a QuadKey as a single comparable string. It is JSON,
+ * not a join on a separator: a position key can hold any character (a
+ * literal's value is kept as is), so only an escaping encoding keeps two
+ * different keys from sharing a string. Never split it back apart.
+ */
 export function quadKeyString(key: QuadKey): string {
-  return key.join("\u0000");
+  return JSON.stringify(key);
 }
 
 /** DEFAULT_SQLITE_MATCH_PAGE_SIZE is the default rows per paged read. */
