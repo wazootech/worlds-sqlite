@@ -2,7 +2,7 @@ import type { EmbeddedChunk } from "@wazootech/worlds-sdk/search-index/quad-chun
 import type { SqlDialect } from "@/sql-core/mod.ts";
 import type { SqlStatement } from "@/sqlite/sqlite-connection-driver.ts";
 import type { SqliteSearchQueryBuilder } from "@/sqlite/search-index/sqlite-search-query-builder.ts";
-import { quadToPayloadJson } from "@/sqlite/rdfjs-store/sqlite-store.ts";
+import { quadToPayloadJson } from "@/sqlite/rdfjs-store/quad-payload.ts";
 import {
   buildBulkInsertQuads,
   buildDeleteQuadsByQuadKeys,

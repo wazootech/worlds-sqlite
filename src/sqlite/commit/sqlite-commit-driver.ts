@@ -8,7 +8,7 @@ import type {
   SqliteConnectionDriver,
   SqlStatement,
 } from "@/sqlite/sqlite-connection-driver.ts";
-import { quadFromPayloadJson } from "@/sqlite/rdfjs-store/sqlite-store.ts";
+import { quadFromPayloadJson } from "@/sqlite/rdfjs-store/quad-payload.ts";
 import {
   buildMatchQuadsQuery,
   buildSelectExistingQuadKeys,
