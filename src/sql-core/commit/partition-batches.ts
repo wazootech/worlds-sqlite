@@ -39,11 +39,11 @@ export function fitsOneBatch<S>(
   statements: readonly S[],
   weighing: BatchWeighing<S> | undefined,
 ): boolean {
-  if (!weighing) return true;
-  let total = 0;
+  if (weighing === undefined) return true;
+  let totalWeight = 0;
   for (const statement of statements) {
-    total += weighing.weigh(statement);
-    if (total > weighing.max) return false;
+    totalWeight += weighing.weigh(statement);
+    if (totalWeight > weighing.max) return false;
   }
   return true;
 }
