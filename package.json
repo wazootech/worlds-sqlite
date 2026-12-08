@@ -77,7 +77,7 @@
     "@langchain/textsplitters": "^1.0.1",
     "@rdfjs/types": "^2.0.1",
     "@wazootech/sparql-engine": "^0.5.12",
-    "@wazootech/worlds-sdk": "^0.11.6",
+    "@wazootech/worlds-sdk": "^0.11.8",
     "sqlite-vec": "^0.1.9"
   },
   "devDependencies": {
