@@ -13,6 +13,7 @@ import {
   buildMatchQuadsQuery,
   buildSelectExistingQuadKeys,
   type QuadKey,
+  quadKeyString,
 } from "@/sqlite/quad-store/sqlite-quad-query-builder.ts";
 
 /** SqliteCommitDriverOptions configures the sqlite execution surface. */
@@ -51,9 +52,8 @@ export function createSqliteCommitDriver(
           buildSelectExistingQuadKeys(chunk.map((key) => keys.get(key)!)),
         );
         for (const row of rows) {
-          existing.add(
-            [row.skey, row.pkey, row.okey, row.gkey].map(String).join("\u0000"),
-          );
+          const key = [row.skey, row.pkey, row.okey, row.gkey].map(String);
+          existing.add(quadKeyString(key as QuadKey));
         }
       }
       return existing;

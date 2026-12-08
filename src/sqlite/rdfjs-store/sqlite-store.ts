@@ -62,6 +62,8 @@ import {
   buildSqliteQuadPatternWhereClause,
   DEFAULT_SQLITE_MATCH_PAGE_SIZE,
   type QuadKey,
+  quadKeyFor,
+  quadKeyString,
   type SqliteQuadPattern,
 } from "@/sqlite/quad-store/sqlite-quad-query-builder.ts";
 
@@ -156,22 +158,24 @@ export interface SqliteStoreOptions {
  * quad is stored.
  */
 class SqliteTransactionImpl implements SqliteTransaction {
-  /** quad key -> quad, for insert; a Map keeps the last insert of a key. */
+  /** quadKeyString -> quad, for insert; a Map keeps the last insert of a key. */
   private readonly inserted = new Map<string, rdfjs.Quad>();
-  /** quad keys buffered for deletion (net of any insert of the same key). */
-  private readonly deleted = new Set<string>();
+  /** quadKeyString -> key, for deletion (net of any insert of the same key). */
+  private readonly deleted = new Map<string, QuadKey>();
 
   public constructor(private readonly store: SqliteStore) {}
 
   public add(quad: rdfjs.Quad): void {
-    this.deleted.delete(quadKey(quad));
-    this.inserted.set(quadKey(quad), quad);
+    const id = quadKeyString(quadKeyFor(quad));
+    this.deleted.delete(id);
+    this.inserted.set(id, quad);
   }
 
   public delete(quad: rdfjs.Quad): void {
     // The quad may also be stored, so dropping a buffered insert is not enough.
-    this.inserted.delete(quadKey(quad));
-    this.deleted.add(quadKey(quad));
+    const key = quadKeyFor(quad);
+    this.inserted.delete(quadKeyString(key));
+    this.deleted.set(quadKeyString(key), key);
   }
 
   public commit(): Promise<void> {
@@ -180,7 +184,7 @@ class SqliteTransactionImpl implements SqliteTransaction {
     db.exec("BEGIN IMMEDIATE");
     try {
       this.store.options.beforeCommit?.(db);
-      for (const key of this.deleted) {
+      for (const key of this.deleted.values()) {
         this.store.removeQuadByKey(key);
       }
       for (const quad of this.inserted.values()) {
@@ -197,15 +201,6 @@ class SqliteTransactionImpl implements SqliteTransaction {
     this.inserted.clear();
     this.deleted.clear();
   }
-}
-
-function quadKey(quad: rdfjs.Quad): string {
-  return [
-    termKey(quad.subject),
-    termKey(quad.predicate),
-    termKey(quad.object),
-    termKey(quad.graph),
-  ].join("\u0000");
 }
 
 /**
@@ -275,7 +270,7 @@ export class SqliteStore implements rdfjs.Store<rdfjs.Quad> {
   }
 
   public removeQuad(quad: rdfjs.Quad): this {
-    this.removeQuadByKey(quadKey(quad));
+    this.removeQuadByKey(quadKeyFor(quad));
     return this;
   }
 
@@ -414,12 +409,11 @@ export class SqliteStore implements rdfjs.Store<rdfjs.Quad> {
   }
 
   /** removeQuadByKey deletes one row by its four-position key. */
-  public removeQuadByKey(key: string): void {
-    const [skey, pkey, okey, gkey] = key.split("\u0000");
+  public removeQuadByKey(key: QuadKey): void {
     this.db
       .prepare(
         "DELETE FROM quads WHERE skey = ? AND pkey = ? AND okey = ? AND gkey = ?",
       )
-      .run(skey, pkey, okey, gkey);
+      .run(...key);
   }
 }
