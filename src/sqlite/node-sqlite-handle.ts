@@ -1,34 +1,26 @@
-import { DatabaseSync } from "node:sqlite";
+import { createRequire } from "node:module";
 import type { AnySyncSqliteHandle } from "./any-sync-sqlite-handle.ts";
-
-/** CreateNodeSqliteHandleOptions configures the node:sqlite default handle. */
-export interface CreateNodeSqliteHandleOptions {
-  /**
-   * allowExtension permits loading shared extensions (e.g. sqlite-vec).
-   * Default false, matching node:sqlite's own default.
-   */
-  allowExtension?: boolean;
-}
+import { requireBase } from "./rdfjs-store/require-base.ts";
 
 /**
- * createNodeSqliteHandle opens a node:sqlite DatabaseSync — the default
- * handle used when createSqliteWorldsSdk / SqliteStore receive a path with no
- * pre-constructed `db` or `createHandle`.
- *
- * This module is the package's single default node:sqlite construction site.
- * createSqliteWorldsSdk and SqliteStore both route through this function so
- * the default handle is constructed identically everywhere.
- *
- * This module is the only place in the package that statically imports
- * node:sqlite, and it is only ever reached through a dynamic import on the
- * default-construction path. Bun consumers passing their own bun:sqlite
- * Database (or a bun-based createHandle) never load this module.
+ * createNodeSqliteHandle opens the default handle for SqliteStore and
+ * createSqliteWorldsSdk. Resolve node:sqlite only when neither a handle nor
+ * a factory was supplied, so runtimes without the builtin can inject one.
  */
-export function createNodeSqliteHandle(
-  path: string,
-  options?: CreateNodeSqliteHandleOptions,
-): AnySyncSqliteHandle {
-  return new DatabaseSync(path, {
-    allowExtension: options?.allowExtension ?? false,
-  });
+export function createNodeSqliteHandle(path: string): AnySyncSqliteHandle {
+  const { DatabaseSync } = createRequire(requireBase(import.meta.url))(
+    "node:sqlite",
+  ) as typeof import("node:sqlite");
+  try {
+    return new DatabaseSync(path, { allowExtension: true });
+  } catch (error) {
+    // Bun with macOS system SQLite can reject the option at open time.
+    if (!(
+      error instanceof Error &&
+      "code" in error &&
+      error.code === "ERR_LOAD_SQLITE_EXTENSION"
+    ))
+      throw error;
+    return new DatabaseSync(path);
+  }
 }
