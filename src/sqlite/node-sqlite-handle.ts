@@ -11,16 +11,19 @@ export function createNodeSqliteHandle(path: string): AnySyncSqliteHandle {
   const { DatabaseSync } = createRequire(requireBase(import.meta.url))(
     "node:sqlite",
   ) as typeof import("node:sqlite");
+  return openWithExtensionFallback(path, DatabaseSync);
+}
+
+/** openWithExtensionFallback retries without extension support when the runtime refuses it. */
+export function openWithExtensionFallback(
+  path: string,
+  DatabaseSync: typeof import("node:sqlite").DatabaseSync,
+): AnySyncSqliteHandle {
   try {
     return new DatabaseSync(path, { allowExtension: true });
-  } catch (error) {
-    // Bun with macOS system SQLite can reject the option at open time.
-    if (!(
-      error instanceof Error &&
-      "code" in error &&
-      error.code === "ERR_LOAD_SQLITE_EXTENSION"
-    ))
-      throw error;
+  } catch {
+    // Deno can deny FFI and Bun can lack extension support. Let a plain open
+    // report any underlying database error.
     return new DatabaseSync(path);
   }
 }
